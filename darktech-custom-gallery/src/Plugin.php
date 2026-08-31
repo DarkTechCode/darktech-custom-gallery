@@ -20,6 +20,7 @@ use DarkTech\CustomGallery\Frontend\Shortcode\ShortcodeRegistrar;
 use DarkTech\CustomGallery\Frontend\Shortcode\ShortcodeRenderer;
 use DarkTech\CustomGallery\Infrastructure\Options\SettingsRepository;
 use DarkTech\CustomGallery\Infrastructure\PostMeta\GalleryImageRepository;
+use DarkTech\CustomGallery\Integration\Elementor\ElementorAssets;
 use DarkTech\CustomGallery\Integration\Elementor\ElementorIntegration;
 use DarkTech\CustomGallery\Support\PluginEnvironment;
 
@@ -55,6 +56,7 @@ final class Plugin
 
         new ShortcodeRegistrar($shortcodeRenderer);
         new ElementorIntegration($galleryService);
+        new ElementorAssets($this->environment);
 
         if (is_admin()) {
             $this->bootAdmin($galleryService, $settingsRepository, $slugGenerator);

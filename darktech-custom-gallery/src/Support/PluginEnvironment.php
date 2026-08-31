@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace DarkTech\CustomGallery\Support;
 
-final readonly class PluginEnvironment
+// Свойства намеренно без readonly: плагин поддерживает PHP 8.0,
+// где модификатор readonly (PHP 8.1+) вызовет фатальную ошибку парсинга.
+final class PluginEnvironment
 {
     public function __construct(
         private string $pluginFile,

@@ -29,12 +29,9 @@ final class ElementorIntegration
             );
         }
 
-        foreach ($this->galleryService->getAllGalleries() as $gallery) {
-            $this->registerTag(
-                $dynamicTags,
-                new GalleryDynamicTag($gallery['slug'], $gallery['name'], $this->galleryService)
-            );
-        }
+        GalleryDynamicTag::setGalleryService($this->galleryService);
+
+        $this->registerTag($dynamicTags, new GalleryDynamicTag());
     }
 
     private function registerTag(object $dynamicTags, GalleryDynamicTag $tag): void

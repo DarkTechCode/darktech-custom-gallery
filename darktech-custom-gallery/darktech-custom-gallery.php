@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * Plugin Name: DarkTech Custom Gallery
  * Plugin URI: https://github.com/DarkTechCode/darktech-custom-gallery
- * Description: WordPress плагин для создания галерей изображений с интеграцией Elementor
- * Version: 1.0.0
+ * Description: WordPress плагин для управления галереями изображений с поддержкой Elementor и шорткода.
+ * Version: 2.0.0
  * Author: Dark Wizard
  * Author URI: https://darktech.ru
  * License: GPL-2.0-or-later
@@ -12,39 +14,60 @@
  * Text Domain: darktech-custom-gallery
  * Domain Path: /languages
  * Requires at least: 6.2
- * Requires PHP: 7.4
- * Requires Plugins: elementor
+ * Requires PHP: 8.0
  *
- * @package DarkTech_Custom_Gallery
+ * @package DarkTech\CustomGallery
  */
 
-// Если файл вызван напрямую, прерываем выполнение
-if (!defined('ABSPATH')) {
+use DarkTech\CustomGallery\Lifecycle\Activator;
+use DarkTech\CustomGallery\Lifecycle\Deactivator;
+use DarkTech\CustomGallery\Plugin;
+use DarkTech\CustomGallery\Support\Autoloader;
+use DarkTech\CustomGallery\Support\PluginEnvironment;
+
+if (! defined('ABSPATH')) {
     exit;
 }
 
-// Определяем константы плагина
-define('DARKTECH_GALLERY_VERSION', '1.0.0');
-define('DARKTECH_GALLERY_PLUGIN_DIR', plugin_dir_path(__FILE__));
-define('DARKTECH_GALLERY_PLUGIN_URL', plugin_dir_url(__FILE__));
-define('DARKTECH_GALLERY_PLUGIN_BASENAME', plugin_basename(__FILE__));
+require_once __DIR__ . '/src/Support/Autoloader.php';
 
-// Подключаем основной класс плагина
-require_once DARKTECH_GALLERY_PLUGIN_DIR . 'includes/class-plugin.php';
+Autoloader::register(__DIR__);
 
-/**
- * Возвращает экземпляр основного класса плагина
- *
- * @return DarkTech_Custom_Gallery_Plugin
- */
-function darktech_custom_gallery()
-{
-    return DarkTech_Custom_Gallery_Plugin::get_instance();
+if (! defined('DARKTECH_GALLERY_VERSION')) {
+    define('DARKTECH_GALLERY_VERSION', '2.0.0');
 }
 
-// Инициализируем плагин
+if (! defined('DARKTECH_GALLERY_PLUGIN_DIR')) {
+    define('DARKTECH_GALLERY_PLUGIN_DIR', plugin_dir_path(__FILE__));
+}
+
+if (! defined('DARKTECH_GALLERY_PLUGIN_URL')) {
+    define('DARKTECH_GALLERY_PLUGIN_URL', plugin_dir_url(__FILE__));
+}
+
+if (! defined('DARKTECH_GALLERY_PLUGIN_BASENAME')) {
+    define('DARKTECH_GALLERY_PLUGIN_BASENAME', plugin_basename(__FILE__));
+}
+
+/**
+ * Возвращает экземпляр плагина.
+ */
+function darktech_custom_gallery(): Plugin
+{
+    static $plugin = null;
+
+    if ($plugin instanceof Plugin) {
+        return $plugin;
+    }
+
+    $environment = new PluginEnvironment(__FILE__, DARKTECH_GALLERY_VERSION);
+    $plugin = new Plugin($environment);
+    $plugin->boot();
+
+    return $plugin;
+}
+
 darktech_custom_gallery();
 
-// Регистрируем хуки активации и деактивации
-register_activation_hook(__FILE__, array('DarkTech_Custom_Gallery_Plugin', 'activate'));
-register_deactivation_hook(__FILE__, array('DarkTech_Custom_Gallery_Plugin', 'deactivate'));
+register_activation_hook(__FILE__, array(Activator::class, 'activate'));
+register_deactivation_hook(__FILE__, array(Deactivator::class, 'deactivate'));
