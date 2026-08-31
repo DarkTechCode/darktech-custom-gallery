@@ -1,6 +1,6 @@
 # DarkTech Custom Gallery
 
-Рефакторенная версия плагина для управления галереями изображений в WordPress с поддержкой Elementor и шорткода.
+Плагин для WordPress: управление галереями изображений с поддержкой Elementor (Dynamic Tags) и шорткода.
 
 ## Возможности
 
@@ -66,20 +66,22 @@
 
 Если в старой версии использовалась структура с `enabled_post_types`, она будет автоматически нормализована в новую схему `post_types`.
 
-## Структура
+## Структура репозитория
 
 ```text
-darktech-custom-gallery/
-├── darktech-custom-gallery.php
-├── src/
-│   ├── Admin/
-│   ├── Domain/
-│   ├── Frontend/
-│   ├── Infrastructure/
-│   ├── Integration/
-│   ├── Lifecycle/
-│   └── Support/
-├── assets/
-├── docs/
-└── tests/
+.
+├── README.md
+└── darktech-custom-gallery/          # папка плагина (копируется в wp-content/plugins/)
+    ├── darktech-custom-gallery.php
+    ├── src/
+    │   ├── Admin/
+    │   ├── Domain/
+    │   ├── Frontend/
+    │   ├── Infrastructure/
+    │   ├── Integration/
+    │   ├── Lifecycle/
+    │   └── Support/
+    ├── assets/
+    ├── docs/
+    └── tests/
 ```
